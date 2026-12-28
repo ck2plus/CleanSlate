@@ -1569,6 +1569,7 @@ NDefines = {
 		MAP_NAME_HEIGHT = 0.5,														-- ... and its capitals this much of the thickness
 		MAP_NAME_MAX_SPACING = 1.5,													-- Largest gap between two letters, in heights of a line
 		MAP_NAME_MIN_SIZE = 1.0,													-- No name is drawn smaller than this, in pixels of the map
+		MAP_NAME_SEA_ZONES = 1,														-- Land of a realm across at most this many sea zones belongs to its name, 0 is off
 		MILD_WINTER_VALUE = 90,
 		NORMAL_WINTER_VALUE = 145,
 		SEVERE_WINTER_VALUE = 255,
