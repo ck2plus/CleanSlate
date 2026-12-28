@@ -39,7 +39,6 @@ NDefines = {
 		DEMESNE_MAX_SIZE_PATRICIAN = 1.0,												-- Extra Max Demesne Size for Patricians (Tier effects do no not apply to Patricians!)
 		DEMESNE_MAX_SIZE_PATRICIAN_DOGE = 1.0,											-- Extra Max Demesne Size for a Patrician Doge (Tier effects do no not apply to Patricians!)
 		GAVELKIND_MAX_SIZE_BONUS = 0.30,												-- Max demesne size bonus from Gavelkind
-		DEMESNE_MAX_SIZE_JAIN_BONUS = 3,												-- Followers of the Jain religion have extra demesne
 
 		GAME_RULE_DEMESNE_SIZE_HALF = 0.5,												-- Divider to decrease max demesne size when using "demesne size: half" game rule
 		GAME_RULE_DEMESNE_SIZE_QUARTERED = 0.25,										-- Divider to decrease max demesne size when using "demesne size: quartered" game rule
@@ -457,7 +456,7 @@ NDefines = {
 		CALL_ALLY_INTERACTION_THRESHOLD_FOR_NO = 0,
 		CALL_ALLY_INTERACTION_THRESHOLD_FOR_YES = 75,
 		CALL_ALLY_INTERACTION_MUST_HAVE_COST = 1,										-- Is having prestige/piety >= cost required for this action?
-		CALL_ALLY_INTERACTION_ENABLED = 1,												-- Should this action be used at all?
+		CALL_ALLY_INTERACTION_ENABLED = 1,												-- Can allies be called one by one? What the game calls by itself (USE_AUTOMATIC_CALL_TO_ARMS, crusades, coalitions) doesn't depend on it
 
 		ASK_TO_LIFT_EXCOMMUNICATION_INTERACTION_MONEY = 0,
 		ASK_TO_LIFT_EXCOMMUNICATION_INTERACTION_PIETY = 25,
@@ -1500,7 +1499,7 @@ NDefines = {
 		MAX_WARSCORE_FROM_BATTLE_DEFENDERS = 100,									-- Max total warscore defenders can get from battles
 
 		USE_AUTOMATIC_CALL_TO_ARMS = 0,												-- Whether to automatically call all your allies at the beginning of a war or not
-		AUTOMATICALLY_ACCEPTS_CALL_TO_ARMS = 0,										-- Whether allies (including players) automatically and instantly accept calls to arms or if they can refuse
+		AUTOMATICALLY_ACCEPTS_CALL_TO_ARMS = 0,										-- Whether allies (including players) automatically and instantly accept calls to arms or if they can refuse. Also when called one by one
 		AUTOMATICALLY_ACCEPTS_COALITION_CALLS = 1,									-- Whether coalition members are automatically added at the start of wars or if a normal call to arm invitation is sent
 
 		DESIRED_ALLIANCE_MULTIPLIER_STRENGTH_IN_WARS = 1.5,							-- As long as the AI is not that much stronger than the enemy, they keep calling allies into wars. Set to 0 to always call all allies into war
