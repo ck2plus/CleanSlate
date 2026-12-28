@@ -1571,6 +1571,7 @@ NDefines = {
 		MAP_NAME_MAX_BEND = 0.2,													-- A name can bend by this much of its length
 		MAP_NAME_WATER = 0.35,													-- Water counts this much as land for a name, 1 is the same as land
 		MAP_NAME_FOREIGN = 2.5,													-- How much letters that stick out over other countries count against a name, 0 is not at all
+		MAP_NAME_BALANCE = 0.6,													-- How much it counts against a name that there is more land on one side of it than on the other, 0 is not at all
 		MILD_WINTER_VALUE = 90,
 		NORMAL_WINTER_VALUE = 145,
 		SEVERE_WINTER_VALUE = 255,
