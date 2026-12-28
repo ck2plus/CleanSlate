@@ -1211,6 +1211,7 @@ NDefines = {
 		HOLDING_LEVY_SIZE_OWNER_MARTIAL_BASE = 0.50,
 		HOLDING_LEVY_SIZE_OWNER_MARTIAL_MULT = 0.05,								-- Levy size modifier: Each point of the holding owner's Martial skill is multiplied with this and added to HOLDING_LEVY_SIZE_OWNER_MARTIAL_BASE
 		MERCENARY_MAINTENANCE_FACTOR = 3.0,											-- Maintenance factor for NORMAL mercenary units
+		STRENGTH_GROWTH_START_YEAR = 0,												-- Year from which strength_growth_per_century of mercenaries and holy orders counts, 0 is the start_date in defines.txt. 769 counts from the earliest start
 		MERCENARY_VASSAL_MAINTENANCE_FACTOR = 0.5,									-- Maintenance factor for VASSALIZED mercenary units
 		MERCENARY_HIRE_COST_FACTOR = 0.1,											-- Hire cost factor for mercenary units
 		HOLY_ORDER_HIRE_COST_FACTOR = 0.25,											-- Conversion of nominal gold cost to piety cost when hiring Holy Orders
