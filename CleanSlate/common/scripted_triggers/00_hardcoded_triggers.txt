@@ -13,6 +13,11 @@
 # can_rename_character_trigger
 
 # fit_to_lead_troops
+# can_raid_trigger
+# can_marry_matrilineally_trigger
+# can_build_trade_post_trigger
+# adds_trade_post_trigger
+# can_change_succession_law_trigger
 
 # Used with character interaction to replace merc leader. DO NOT REMOVE
 # FROM is liege
@@ -281,4 +286,103 @@ fit_to_lead_troops = {
 		has_character_modifier = out_traveling
 		has_character_modifier = mother_dark_rest
 	}
+}
+
+# Whether the character's armies can raid at all, and with him everyone who raids in his name
+# ROOT is Character
+can_raid_trigger = {
+	trigger_if = {
+		limit = {
+			NOT = {
+				has_game_rule = {
+					name = raiding
+					value = unrestricted
+				}
+			}
+		}
+
+		trigger_if = {
+			limit = {
+				NOT = { has_character_flag = raiding_adventurer }
+			}
+
+			NOT = {
+				has_game_rule = {
+					name = raiding
+					value = off
+				}
+			}
+
+			allow_looting = yes
+		}
+
+		OR = {
+			independent = yes
+			top_liege = { allow_looting = yes }
+		}
+	}
+}
+
+# Both sides of a matrilineal marriage or betrothal need it
+# ROOT is Character
+can_marry_matrilineally_trigger = {
+	NOT = {
+		has_game_rule = {
+			name = matrilineal_marriages
+			value = off
+		}
+	}
+
+	OR = {
+		has_game_rule = {
+			name = gender
+			value = all
+		}
+
+		allows_matrilineal_marriage = yes
+	}
+}
+
+# Who can build a trade post where. The number of them, embargoes and the like are checked by the game
+# ROOT is the builder
+# FROM is the province
+can_build_trade_post_trigger = {
+	OR = {
+		AND = {
+			is_patrician = yes
+			FROM = { is_coastal = yes }
+		}
+
+		FROM = {
+			is_on_trade_route = yes
+
+			owner = {
+				OR = {
+					character = ROOT
+					is_vassal_or_below_of = ROOT
+				}
+			}
+		}
+	}
+}
+
+# Which living relatives at the patrician's court let him have one more trade post
+# ROOT is the relative
+# FROM is the patrician
+adds_trade_post_trigger = {
+	is_adult = yes
+	is_female = no
+	NOT = { trait = bastard }
+}
+
+# Whether the succession law of a title can be changed, on top of the allow of the new law
+# The rest of the conditions can be switched off in the defines: SUCC_LAW_CHANGE_* and CHANGE_SUCC_LAW_YEARS
+# ROOT is Title
+can_change_succession_law_trigger = {
+	holder_scope = {
+		war = no
+		has_regent = no
+	}
+
+	is_vice_royalty = no
 }
