@@ -1545,6 +1545,7 @@ NDefines = {
 
 		IDEAL_YEAR_LEVEL_0 = 700,													-- the chance to get a progress to this level will increase after this date and decrease before it
 		IDEAL_YEAR_LEVEL_8 = 1500,
+		MAX_TECH_LEVEL = 8,															-- No technology goes past this. The interface only has icons for 8 levels, more need tech_level_9 and so on
 		IDEAL_YEAR_AHEAD_PENALTY_INVEST = 0.6,										-- Percent increase in cost pre level ahead of ideal date
 
 		PAGAN_HOME_ATTRITION_REMOVAL_LEVEL = 4.0,									-- The pagan homeland penalties shrink evenly with military organization, and are gone at this level
