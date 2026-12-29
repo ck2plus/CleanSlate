@@ -1315,6 +1315,7 @@ NDefines = {
 		CAPTURED_HEIR_WAR_SCORE = 50.0,												-- War score for holding the heir prisoner
 
 		EVENT_TROOPS_SIZE_MULT = 1.0,												-- Applied to match_mult to determine size of troops spawned from events & history
+		HIRED_TROOPS_USE_BEST_TECH = 0,												-- 1: mercenaries and event troops have the highest level of every technology anywhere in the world
 
 		OCCUPATION_PENALTY_MONTHS = 12,												-- This and below are different modifier lengths applied to settlements upon conquest
 		OCCUPATION_PENALTY_MONTHS_DIFFERENT_RELIGION = 90,
@@ -1537,7 +1538,7 @@ NDefines = {
 		IDEAL_YEAR_LEVEL_8 = 1500,
 		IDEAL_YEAR_AHEAD_PENALTY_INVEST = 0.6,										-- Percent increase in cost pre level ahead of ideal date
 
-		PAGAN_HOME_ATTRITION_REMOVAL_LEVEL = 4.0,
+		PAGAN_HOME_ATTRITION_REMOVAL_LEVEL = 4.0,									-- The pagan homeland penalties shrink evenly with military organization, and are gone at this level
 
 		NOMAD_TRIBUTARY_LEECH_RATIO = 10,											-- Nomads leeches 0.01% of the tech growth of their tributaries
 
