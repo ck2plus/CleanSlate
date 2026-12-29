@@ -800,7 +800,6 @@ NDefines = {
 		ENFORCE_PEACE_COOLDOWN = 60,												-- How many months liege has to wait before he can use enforce peace again.
 		NO_VOTING_PIETY_OVERRIDE = 1,												-- Flag that disables law voting when Conclave is enabled for groups that otherwise change laws based on piety without Conclave
 		NO_VOTING_PRESTIGE_OVERRIDE = 1,											-- Flag that disables law voting when Conclave is enabled for groups that otherwise change laws based on prestige without Conclave
-		REGENCY_VOTING = "laws declare_war_interaction revoke_title_interaction imprison_character_interaction grant_landed_title_interaction exile_imprisoned_interaction execute_imprisoned_interaction",					-- In regencies the council votes on these issues
 		COUNCIL_REJECTION_ALL_LAWS_TIMEOUT = 1,										-- How many years the timeout for doing a law change (for any law) is when the council has rejected a law change.
 		COUNCIL_REJECTION_ALL_CROWN_LAWS_TIMEOUT = 1,								-- How many years the timeout for doing a crown law change (for any crown law) is when the council has rejected a crown law change.
 	},
