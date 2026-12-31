@@ -517,6 +517,10 @@ character_event = {
 	}
 
 	immediate = {
+		clr_character_flag = legendary_journey_step
+		set_character_flag = legendary_journey_step
+		character_event = { id = HF.12306 days = 180 } # In case nothing comes of this step
+
 		# Check if you are an "additional" player_hero or the original one? In case of outcomes?
 		# Check if the other heroes are still alive?
 
@@ -851,6 +855,39 @@ character_event = {
 					}
 				}
 			}
+		}
+	}
+}
+
+# Journeys that got stuck, e.g. because the opponent died of something else before the duel was over, go on
+character_event = {
+	id = HF.12306
+
+	hide_window = yes
+	is_triggered_only = yes # HF.12003, on_society_bi_yearly_pulse
+
+	trigger = {
+		has_character_flag = call_to_legend_active
+		NOT = {
+			had_character_flag = { # There was another step since
+				flag = legendary_journey_step
+				days < 180
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = legendary_journey_step
+		set_character_flag = legendary_journey_step
+
+		if = {
+			limit = { prisoner = yes }
+			character_event = { id = HF.12306 days = 180 }
+		}
+		else = {
+			clr_duel_flags_effect = yes
+			evaluate_legendary_progress_effect = yes
+			send_legendary_tombola_effect = yes
 		}
 	}
 }
@@ -1467,6 +1504,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		has_character_flag = call_to_legend_active # The journey can end in the day this takes to arrive
 		NOT = { has_character_modifier = out_traveling }
 	}
 
@@ -2117,6 +2155,8 @@ character_event = {
 	hide_window = yes
 
 	immediate = {
+		set_character_flag = found_no_opponent
+
 		event_target:target_ruler = {
 			any_realm_character = {
 				limit = {
@@ -2142,6 +2182,7 @@ character_event = {
 
 				save_event_target_as = my_duel_target
 				set_character_flag = fought_duel_against@ROOT
+				ROOT = { clr_character_flag = found_no_opponent }
 
 				random_list = {
 					90 = { # Oh please. Whatever, let's fight.
@@ -2195,6 +2236,15 @@ character_event = {
 					}
 				}
 			}
+		}
+
+		if = {
+			limit = { has_character_flag = found_no_opponent }
+
+			clr_character_flag = found_no_opponent
+			add_1_point_to_legendary_progress_effect = yes
+			evaluate_legendary_progress_effect = yes
+			send_legendary_tombola_effect = yes
 		}
 	}
 }
@@ -2692,6 +2742,8 @@ character_event = {
 
 			character_event = { id = HF.12201 } # "I was decapitated" event
 		}
+
+		hidden_effect = { clean_up_after_duel_effect = yes }
 	}
 }
 
@@ -2794,10 +2846,7 @@ character_event = {
 			}
 		}
 
-		hidden_effect = {
-			FROM = { clean_up_after_duel_effect = yes } # test if this works, even if character is_dying
-			clean_up_after_duel_effect = yes
-		}
+		hidden_effect = { clean_up_after_duel_effect = yes }
 	}
 }
 
